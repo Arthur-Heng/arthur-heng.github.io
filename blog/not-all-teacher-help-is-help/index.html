@@ -275,22 +275,22 @@ table.data tr.pact td:first-child { color: var(--c-pact); font-weight: 600; }
 <div class="tbl-wrap">
 <table class="data wide">
   <thead>
-    <tr><th></th><th class="n">ALFWorld<br>Qwen3-32B<br>1.7B</th><th class="n">WebShop<br>Qwen3-32B<br>1.7B</th><th class="n">TextCraft<br>Qwen3.8-27B<br>1.7B</th><th class="n">ALFWorld<br>Qwen3.8-27B<br>1.7B</th><th class="n">WebShop<br>Qwen3-32B<br>0.6B</th><th class="n">WebShop<br>Qwen3-32B<br>4B</th></tr>
+    <tr><th></th><th class="n">ALFWorld<br>Qwen3-32B<br>1.7B</th><th class="n">WebShop<br>Qwen3-32B<br>1.7B</th><th class="n">TextCraft<br>Qwen3.8-27B<br>1.7B</th><th class="n">ALFWorld<br>Qwen3.8-27B<br>1.7B</th><th class="n">WebShop<br>Qwen3-32B<br>0.6B</th><th class="n">WebShop<br>Qwen3-32B<br>4B</th><th class="n">Avg.</th></tr>
   </thead>
   <tbody>
-    <tr><td>BC (demonstrations)</td><td class="n">74.2</td><td class="n">49.2</td><td class="n">72.3</td><td class="n">79.4</td><td class="n">49.1</td><td class="n">50.4</td></tr>
-    <tr><td>+ practice</td><td class="n">81.5</td><td class="n">63.2</td><td class="n">78.5</td><td class="n">83.5</td><td class="n">61.5</td><td class="n">62.6</td></tr>
-    <tr><td>+ more demonstrations</td><td class="n">83.8</td><td class="n">55.6</td><td class="n">76.8</td><td class="n">84.3</td><td class="n">51.6</td><td class="n">53.2</td></tr>
-    <tr><td>+ unchecked short continuations</td><td class="n">79.3</td><td class="n">31.8</td><td class="n">78.8</td><td class="n">82.9</td><td class="n">30.3</td><td class="n">30.2</td></tr>
-    <tr><td>+ checked continuations to the end</td><td class="n">86.3</td><td class="n">57.7</td><td class="n">78.8</td><td class="n">80.8</td><td class="n">53.4</td><td class="n">56.2</td></tr>
-    <tr><td>+ checked takeovers at failures</td><td class="n"><strong>86.4</strong></td><td class="n">58.0</td><td class="n">76.9</td><td class="n">84.3</td><td class="n">59.0</td><td class="n">61.8</td></tr>
-    <tr class="pact"><td>PACT</td><td class="n">86.0</td><td class="n"><strong>66.3</strong></td><td class="n"><strong>80.4</strong></td><td class="n"><strong>85.1</strong></td><td class="n"><strong>65.0</strong></td><td class="n"><strong>66.9</strong></td></tr>
+    <tr><td>BC (demonstrations)</td><td class="n">74.2</td><td class="n">49.2</td><td class="n">72.3</td><td class="n">79.4</td><td class="n">49.1</td><td class="n">50.4</td><td class="n">62.4</td></tr>
+    <tr><td>+ practice</td><td class="n">81.5</td><td class="n">63.2</td><td class="n">78.5</td><td class="n">83.5</td><td class="n">61.5</td><td class="n">62.6</td><td class="n">71.8</td></tr>
+    <tr><td>+ more demonstrations</td><td class="n">83.8</td><td class="n">55.6</td><td class="n">76.8</td><td class="n">84.3</td><td class="n">51.6</td><td class="n">53.2</td><td class="n">67.6</td></tr>
+    <tr><td>+ unchecked short continuations</td><td class="n">79.3</td><td class="n">31.8</td><td class="n">78.8</td><td class="n">82.9</td><td class="n">30.3</td><td class="n">30.2</td><td class="n">55.5</td></tr>
+    <tr><td>+ checked continuations to the end</td><td class="n">86.3</td><td class="n">57.7</td><td class="n">78.8</td><td class="n">80.8</td><td class="n">53.4</td><td class="n">56.2</td><td class="n">68.9</td></tr>
+    <tr><td>+ checked takeovers at failures</td><td class="n"><strong>86.4</strong></td><td class="n">58.0</td><td class="n">76.9</td><td class="n">84.3</td><td class="n">59.0</td><td class="n">61.8</td><td class="n">71.1</td></tr>
+    <tr class="pact"><td>PACT</td><td class="n">86.0</td><td class="n"><strong>66.3</strong></td><td class="n"><strong>80.4</strong></td><td class="n"><strong>85.1</strong></td><td class="n"><strong>65.0</strong></td><td class="n"><strong>66.9</strong></td><td class="n"><strong>75.0</strong></td></tr>
   </tbody>
 </table>
-<p class="tnote">Test success (%). Columns give the environment, the teacher and the student. Every teacher row uses the same teacher-token budget within a column. Bold: highest value in each column.</p>
+<p class="tnote">Test success (%). Columns give the environment, the teacher and the student. Every teacher row uses the same teacher-token budget within a column. Avg.: mean over the six settings. Bold: highest value in each column.</p>
 </div>
 
-<p>PACT is above the strongest teacher-data baseline in WebShop with every student: by 8.3 points with the 1.7B student, 6.0 with the 0.6B student and 5.2 with the 4B student. In the other three settings the two are comparable. The baselines are our controlled versions of ideas from OEC, OLIVE, <a href="https://arxiv.org/abs/2410.05434">LEAP</a> and <a href="https://arxiv.org/abs/2607.04574">A Few Teacher Steps</a>, not reimplementations of those methods.</p>
+<p>At the same teacher-token budget, PACT outperforms every teacher-data baseline, with the highest score in five of six settings and gains of 5 to 8 points in WebShop. Averaged over the six settings, it scores 75.0, against 71.1 for checked takeovers at failures, 68.9 for checked continuations to the end, 67.6 for more demonstrations, 62.4 for behavior cloning and 55.5 for unchecked short continuations. The one exception is ALFWorld with Qwen3-32B, where it is 0.4 points below checked takeovers at failures. The baselines are our controlled versions of ideas from OEC, OLIVE, <a href="https://arxiv.org/abs/2410.05434">LEAP</a> and <a href="https://arxiv.org/abs/2607.04574">A Few Teacher Steps</a>, not reimplementations of those methods.</p>
 
 <p>Most of the gain comes from practice. The takeovers add 3.1 to 4.4 points on top of it with the Qwen3-32B teacher, and no clear gain with the Qwen3.8-27B teacher.</p>
 

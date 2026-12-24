@@ -270,6 +270,8 @@ table.data tr.pact td:first-child { color: var(--c-pact); font-weight: 600; }
   <li>Checked takeovers: the teacher takes over where the student fails and plays to the end, and we keep the episode only if it succeeds.</li>
 </ol>
 
+<p>Training takes one round. A BC student is first trained on the demonstrations, and it is used only to collect data: its own successful episodes, and the states where the teacher takes over. The final student is then trained once, from the base model, on the union of the three sets. There is no staged fine-tuning.</p>
+
 <div class="tbl-wrap">
 <table class="data wide">
   <thead>
@@ -305,7 +307,7 @@ table.data tr.pact td:first-child { color: var(--c-pact); font-weight: 600; }
   <figcaption>Figure 2. Test success against the added teacher-token budget, where 1&times; is the budget of the table above. Final checkpoint, mean of three training seeds. Dashed lines: BC and BC + practice, which add no teacher tokens.</figcaption>
 </figure>
 
-<p>PACT at half the budget is still far above more demonstrations at twice the budget. Most of the lead comes from practice, which adds no teacher tokens and stays above both teacher baselines at every budget.</p>
+<p>PACT at half the budget is still far above more demonstrations at twice the budget. Most of the lead comes from practice, which adds no teacher tokens and stays above both teacher baselines at every budget. The sweep covers only WebShop with the 1.7B student; in ALFWorld with the Qwen3-32B teacher, the takeovers still add 4.4 points on top of practice, and practice trades teacher tokens for student environment steps, about 22k in WebShop and about 120k in ALFWorld.</p>
 
 <h2>Where to ask for help</h2>
 
@@ -329,7 +331,11 @@ table.data tr.pact td:first-child { color: var(--c-pact); font-weight: 600; }
 
 <h2>Practice before reinforcement learning</h2>
 
-<p>Practice and reinforcement learning both learn from the student's own episodes. In WebShop with the 1.7B student, GRPO from the base model reaches 54.0 after 200 steps. Started from behavior cloning it reaches 74.9, and started from PACT 78.6. PACT alone reaches 66.3, so it does not replace reinforcement learning with the environment reward, and it gives it a better start.</p>
+<p>Practice and reinforcement learning both learn from the student's own episodes. We also train every student with GRPO from the base model, which uses the environment reward and no teacher. With the 0.6B and 1.7B students, it stays far below PACT in all three environments, by 12 to 48 points, while it uses four to eight times the environment steps of the PACT data in ALFWorld and WebShop, and more in TextCraft.</p>
+
+<p>In WebShop with the 1.7B student, GRPO from the base model reaches 54.0 after 200 steps. Started from behavior cloning it reaches 74.9, and started from PACT 78.6. PACT alone reaches 66.3.</p>
+
+<p>The 4B student in WebShop is the exception. There, GRPO from the base model passes PACT, 73.1 against 66.9 (one of its two runs collapsed late in training, and we report the other). GRPO started from the PACT checkpoint does better still and reaches 76.1 after 100 steps. PACT is a starting point for reinforcement learning, not a replacement for it.</p>
 
 <h2>Limits</h2>
 

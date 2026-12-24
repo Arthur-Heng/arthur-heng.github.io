@@ -270,7 +270,7 @@ table.data tr.pact td:first-child { color: var(--c-pact); font-weight: 600; }
   <li>Checked takeovers: the teacher takes over where the student fails and plays to the end, and we keep the episode only if it succeeds.</li>
 </ol>
 
-<p>Training takes one round. A BC student is first trained on the demonstrations, and it is used only to collect data: its own successful episodes, and the states where the teacher takes over. The final student is then trained once, from the base model, on the union of the three sets. There is no staged fine-tuning.</p>
+<p>PACT first probes the student and then allocates the teacher. A student trained on the demonstrations (BC) serves only as a probe and a data collector: it attempts each training task several times, and its outcomes decide where each source goes. Tasks it solves in some attempts contribute one of its own successful episodes. At states where it is stuck, the teacher takes over and plays to the end, and the episode is kept only if it succeeds. The final student is then trained once, from the base model, on the demonstrations and both sets. Training on the union of the collected data follows dataset aggregation in <a href="https://arxiv.org/abs/1011.0686">DAgger</a>, and training from the base model rather than from the collecting student follows <a href="https://arxiv.org/abs/2203.14465">STaR</a>. There is one round and no staged fine-tuning.</p>
 
 <div class="tbl-wrap">
 <table class="data wide">
